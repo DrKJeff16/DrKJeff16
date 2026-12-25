@@ -10,31 +10,15 @@ on:
 permissions:
   contents: write
 jobs:
-  clean:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-      - name: Clean SVGs
-        run: |
-          mkdir -p profile
-          rm -f profile/*.svg
-      - name: Commit cards
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile
-          git commit -m "chore: delete \`README.md\` cards" || true
-          git push
   stats:
     runs-on: ubuntu-latest
-    needs: clean
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-      - name: Pull
+      - name: Clean and Create
         run: |
-          git pull --rebase
+          rm -rf profile
+          mkdir -p profile
       - name: Generate stats card (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
@@ -63,134 +47,116 @@ jobs:
           options: username=${{ github.repository_owner }}&langs_count=5&theme=tokyonight&hide=query
           path: profile/top-langs_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit cards
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "chore: update \`README.md\` cards" || exit 1
-          git push
-  repos:
-    runs-on: ubuntu-latest
-    needs:
-      - clean
-      - stats
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-      - name: Pull
-        run: |
-          git pull --rebase
       - name: project.nvim pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=project.nvim&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=project.nvim&theme=default&show_owner=false
           path: profile/project_nvim.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: project.nvim pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=project.nvim&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=project.nvim&theme=tokyonight&show_owner=false
           path: profile/project_nvim.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: wezterm-types pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=wezterm-types&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=wezterm-types&theme=default&show_owner=false
           path: profile/wezterm-types.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: wezterm-types pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=wezterm-types&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=wezterm-types&theme=tokyonight&show_owner=false
           path: profile/wezterm-types.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Jnvim pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=nvim&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=nvim&theme=default&show_owner=false
           path: profile/Jnvim.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Jnvim pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=nvim&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=nvim&theme=tokyonight&show_owner=false
           path: profile/Jnvim.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: vim-eof-comment pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=vim-eof-comment&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=vim-eof-comment&theme=default&show_owner=false
           path: profile/vim-eof-comment.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: vim-eof-comment pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=vim-eof-comment&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=vim-eof-comment&theme=tokyonight&show_owner=false
           path: profile/vim-eof-comment.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: which-colorscheme.nvim pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=which-colorscheme.nvim&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=which-colorscheme.nvim&theme=default&show_owner=false
           path: profile/which-colorscheme.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: which-colorscheme.nvim pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=which-colorscheme.nvim&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=which-colorscheme.nvim&theme=tokyonight&show_owner=false
           path: profile/which-colorscheme.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: pipenv.nvim pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=pipenv.nvim&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=pipenv.nvim&theme=default&show_owner=false
           path: profile/pipenv-nvim.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: pipenv.nvim pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=pipenv.nvim&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=pipenv.nvim&theme=tokyonight&show_owner=false
           path: profile/pipenv-nvim.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: shebang.nvim pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=shebang.nvim&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=shebang.nvim&theme=default&show_owner=false
           path: profile/shebang.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: shebang.nvim pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=shebang.nvim&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=shebang.nvim&theme=tokyonight&show_owner=false
           path: profile/shebang.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: nvim-plugin-boilerplate pin (Default)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=nvim-plugin-boilerplate&theme=default&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=nvim-plugin-boilerplate&theme=default&show_owner=false
           path: profile/nvim-plugin-boilerplate.pin_default.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: nvim-plugin-boilerplate pin (Dark)
         uses: readme-tools/github-readme-stats-action@v2.1.0
         with:
           card: pin
-          options: username=DrKJeff16&repo=nvim-plugin-boilerplate&theme=tokyonight&show_owner=false
+          options: username=${{ github.repository_owner }}&repo=nvim-plugin-boilerplate&theme=tokyonight&show_owner=false
           path: profile/nvim-plugin-boilerplate.pin_dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: triforce.nvim pin (Default)
@@ -239,7 +205,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
+          git add profile
           git commit -m "chore: update \`README.md\` cards" || exit 1
           git push
 

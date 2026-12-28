@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Guennadi Maximov C&#39;s GitHub Stats, Rank: A+</title>
-        <desc id="descId">Total Commits  (last year) : 4216, Total PRs: 771, Merged PRs Percentage: 90.27, Total PRs Reviewed: 427, Total Issues: 104, Contributed to (last year): 62</desc>
+        <desc id="descId">Total Commits  (last year) : 4218, Total PRs: 771, Merged PRs Percentage: 90.27, Total PRs Reviewed: 427, Total Issues: 104, Contributed to (last year): 62</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 10.69695457480318;
+        stroke-dashoffset: 10.69695263288622;
       }
     }
   
